@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Ashdiya — Crafted with Intention</title>
+    <link href="style.css" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Clarson+Text:ital,wght@0,400;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        /* Smoother transitions for mobile menu */
+        #mobile-menu { transition: transform 0.3s ease-in-out; }
+        #mobile-menu.hidden { transform: translateX(100%); display: none; }
+        #mobile-menu.active { transform: translateX(0); display: flex; }
+
+        /* Scroll Animations */
+        @media (prefers-reduced-motion: no-preference) {
+          .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, opacity;
+          }
+          .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+          }
+          
+          .reveal-zoom {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1), transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, opacity;
+          }
+          .reveal-zoom.active {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "on-primary-fixed-variant": "#384b3e",
+                "surface-variant": "#25392d",
+                "primary-fixed-dim": "#b6ccba",
+                "surface-dim": "#04170c",
+                "background": "#04170c",
+                "tertiary-container": "#1a1a14",
+                "on-secondary-fixed": "#261a00",
+                "surface-container": "#102418",
+                "outline": "#8d928c",
+                "on-tertiary-container": "#84837a",
+                "on-secondary-container": "#cfb582",
+                "on-surface-variant": "#c3c8c1",
+                "surface-container-high": "#1a2e22",
+                "primary-fixed": "#d2e8d6",
+                "on-secondary-fixed-variant": "#56441b",
+                "surface-container-highest": "#25392d",
+                "secondary-fixed": "#fbdfa8",
+                "on-background": "#d0e8d6",
+                "outline-variant": "#434843",
+                "tertiary": "#c9c6bd",
+                "surface-bright": "#293e31",
+                "tertiary-fixed": "#e5e2d9",
+                "surface-container-low": "#0b1f14",
+                "primary-container": "#0b1d12",
+                "on-error": "#690005",
+                "surface": "#04170c",
+                "secondary": "#dec38f",
+                "on-tertiary-fixed": "#1c1c16",
+                "on-primary-container": "#738778",
+                "error": "#ffb4ab",
+                "surface-tint": "#b6ccba",
+                "primary": "#b6ccba",
+                "on-tertiary": "#31312a",
+                "tertiary-fixed-dim": "#c9c6bd",
+                "secondary-fixed-dim": "#dec38f",
+                "on-surface": "#d0e8d6",
+                "on-secondary": "#3e2e06",
+                "on-error-container": "#ffdad6",
+                "inverse-primary": "#506355",
+                "error-container": "#93000a",
+                "surface-container-lowest": "#011208",
+                "secondary-container": "#59461d",
+                "on-primary-fixed": "#0d1f14",
+                "on-primary": "#223428",
+                "on-tertiary-fixed-variant": "#484740",
+                "inverse-surface": "#d0e8d6",
+                "inverse-on-surface": "#213528"
+              },
+              spacing: {
+                "margin-mobile": "24px",
+                "section-gap": "120px",
+                "stack-lg": "32px",
+                "gutter": "24px",
+                "stack-sm": "8px",
+                "stack-md": "16px",
+                "margin-desktop": "80px"
+              },
+              fontFamily: {
+                "italic-display": ["Libre Caslon Text"],
+                "body-lg": ["Plus Jakarta Sans"],
+                "label-caps": ["Plus Jakarta Sans"],
+                "headline-lg": ["Libre Caslon Text"],
+                "headline-xl": ["Libre Caslon Text"],
+                "body-md": ["Plus Jakarta Sans"],
+                "headline-md": ["Libre Caslon Text"],
+                "headline-lg-mobile": ["Libre Caslon Text"]
+              },
+              fontSize: {
+                "italic-display": ["inherit", {"fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.2em", "fontWeight": "600"}],
+                "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                "headline-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                "headline-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-background">
+
+    <!-- Premium Custom Splash Loader -->
+    <div id="loader-screen" class="loader-screen">
+        <div class="loader-content">
+            <h2 class="loader-title">ASHDIYA</h2>
+            <p class="loader-subtitle">Preparing visual experience...</p>
+            <div class="progress-bar-container">
+                <div id="progress-bar-fill" class="progress-bar-fill"></div>
+            </div>
+            <div id="loader-percent" class="loader-percent">0%</div>
+        </div>
+    </div>
+
+    <!-- Sticky Header with Navigation (Initially invisible, fades in when scroll completes) -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-[100] backdrop-blur-md border-b border-outline-variant/10 opacity-0 pointer-events-none transition-all duration-500" style="background-color: #293e31;">
+        <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-2 flex items-center justify-between">
+            <a href="#">
+                <img alt="Ashdiya Logo" class="site-logo" src="New logo.png"/>
+            </a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="font-label-caps text-[11px] text-on-surface-variant hover:text-secondary uppercase tracking-widest transition-colors" href="#story">How It's Made</a>
+                <a class="font-label-caps text-[11px] text-on-surface-variant hover:text-secondary uppercase tracking-widest transition-colors" href="#benefits">Benefits</a>
+                <a class="font-label-caps text-[11px] text-on-surface-variant hover:text-secondary uppercase tracking-widest transition-colors" href="#buy">Shop</a>
+                <a class="px-6 py-2 bg-secondary text-on-secondary font-label-caps text-[11px] rounded-full uppercase tracking-widest hover:bg-secondary-fixed transition-all" href="#buy">Order Now</a>
+            </nav>
+            <button class="md:hidden text-on-surface" id="menu-toggle">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="fixed inset-0 z-[110] bg-surface-container flex-col p-margin-mobile hidden" id="mobile-menu">
+        <div class="flex justify-between items-center mb-12">
+            <img alt="Ashdiya Logo" class="h-16 w-auto object-contain" src="New logo.png"/>
+            <button class="text-on-surface" id="menu-close">
+                <span class="material-symbols-outlined text-3xl">close</span>
+            </button>
+        </div>
+        <nav class="flex flex-col gap-8 text-center">
+            <a class="mobile-nav-link font-headline-md text-on-surface" href="#story">How It's Made</a>
+            <a class="mobile-nav-link font-headline-md text-on-surface" href="#benefits">Benefits</a>
+            <a class="mobile-nav-link font-headline-md text-on-surface" href="#buy">Shop</a>
+            <a class="mobile-nav-link mt-8 py-5 bg-secondary text-on-secondary font-label-caps text-label-caps uppercase tracking-widest rounded-full" href="#buy">Order Now</a>
+        </nav>
+    </div>
+
+    <!-- Fixed Fullscreen Canvas Container (Locked/Fixed to screen) -->
+    <div class="canvas-container">
+        <!-- Fullscreen Animation Canvas -->
+        <canvas id="scroll-canvas"></canvas>
+        
+        <!-- Scroll Indicator (Fixed in place at start) -->
+        <div class="scroll-indicator" id="scroll-indicator">
+            <span class="indicator-text">Scroll to explore</span>
+            <!-- Mouse icon shown on desktop -->
+            <div class="indicator-mouse">
+                <div class="mouse-wheel"></div>
+            </div>
+            <!-- Swipe arrow shown on mobile -->
+            <div class="indicator-swipe"></div>
+        </div>
+    </div>
+
+    <!-- Invisible Scroll track that creates the scroll duration scrubbing space -->
+    <div class="scroll-container"></div>
+
+    <!-- Main Content Wrapper (Slides up natively and covers the fixed canvas) -->
+    <div class="relative z-[3] bg-background main-content-wrapper">
+        
+        <!-- ═══════════════════════════════════════════════════════
+               STORY SECTION — how Ashdiya is made
+          ════════════════════════════════════════════════════════ -->
+        <section id="story">
+            <!-- ── STEP 1 · Botanical Ingredients ──────────────────── -->
+            <section class="py-section-gap bg-surface-container-low" id="ss1">
+                <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+                    <div class="text-center mb-stack-lg md:mb-section-gap max-w-2xl mx-auto space-y-stack-md reveal">
+                        <span class="font-label-caps text-label-caps text-secondary">The Foundation</span>
+                        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Botanical Purity</h2>
+                        <p class="font-body-md text-body-md text-on-primary-container italic font-italic-display">
+                          "Every leaf, flower and root sourced organically — no pesticides, no synthetic fillers."
+                        </p>
+                    </div>
+                    <div class="relative">
+                        <div class="aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden mb-gutter rounded-xl reveal-zoom">
+                            <img alt="Raw herbs and Ashdiya oil preparation" class="w-full h-full object-cover transition-all duration-1000" src="botanical purity.png"/>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter stagger-reveal">
+                            <div class="bg-surface-container-highest p-8 border border-outline-variant/30 shadow-xl flex flex-col justify-between reveal">
+                                <div>
+                                    <h3 class="font-headline-md text-headline-md text-secondary mb-3">Brahmi</h3>
+                                    <p class="font-label-caps text-[10px] text-on-primary-container mb-3">WATER HYSSOP</p>
+                                    <p class="font-body-md text-on-surface-variant">Strengthens roots and reduces breakage — the anchor herb for lasting hair density.</p>
+                                </div>
+                            </div>
+                            <div class="bg-surface-container-highest p-8 border border-outline-variant/30 shadow-xl flex flex-col justify-between reveal">
+                                <div>
+                                    <h3 class="font-headline-md text-headline-md text-secondary mb-3">Bhringraj</h3>
+                                    <p class="font-label-caps text-[10px] text-on-primary-container mb-3">KING OF HAIR</p>
+                                    <p class="font-body-md text-on-surface-variant">The most revered Ayurvedic herb for hair regrowth, reactivating dormant follicles.</p>
+                                </div>
+                            </div>
+                            <div class="bg-surface-container-highest p-8 border border-outline-variant/30 shadow-xl flex flex-col justify-between reveal">
+                                <div>
+                                    <h3 class="font-headline-md text-headline-md text-secondary mb-3">Hibiscus</h3>
+                                    <p class="font-label-caps text-[10px] text-on-primary-container mb-3">FLOWER OF DEVOTION</p>
+                                    <p class="font-body-md text-on-surface-variant">Rich in amino acids — creates a natural barrier while preventing premature greying.</p>
+                                </div>
+                            </div>
+                            <div class="bg-surface-container-highest p-8 border border-outline-variant/30 shadow-xl flex flex-col justify-between reveal">
+                                <div>
+                                    <h3 class="font-headline-md text-headline-md text-secondary mb-3">Neem Leaf</h3>
+                                    <p class="font-label-caps text-[10px] text-on-primary-container mb-3">THE PURIFIER</p>
+                                    <p class="font-body-md text-on-surface-variant">Fights dandruff and scalp infections with powerful antifungal and antibacterial properties.</p>
+                                </div>
+                            </div>
+                            <div class="bg-surface-container-highest p-8 border border-outline-variant/30 shadow-xl flex flex-col justify-between reveal">
+                                <div>
+                                    <h3 class="font-headline-md text-headline-md text-secondary mb-3">Amla</h3>
+                                    <p class="font-label-caps text-[10px] text-on-primary-container mb-3">INDIAN GOOSEBERRY</p>
+                                    <p class="font-body-md text-on-surface-variant">The soul of hair vitality — a massive concentration of Vitamin C for deep nourishment.</p>
+                                </div>
+                            </div>
+                            <div class="bg-surface-container-highest p-8 border border-outline-variant/30 shadow-xl flex flex-col justify-between reveal">
+                                <div>
+                                    <h3 class="font-headline-md text-headline-md text-secondary mb-3">Methi</h3>
+                                    <p class="font-label-caps text-[10px] text-on-primary-container mb-3">FENUGREEK SEEDS</p>
+                                    <p class="font-body-md text-on-surface-variant">Nature's protein treatment — conditions every strand and adds a natural, lasting shine.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- ── STEP 2 · The Making Process ─────────────────────── -->
+            <div class="bg-background" id="ss2">
+                <!-- Part A: No Heat Mandate (Cold Press) -->
+                <section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+                        <div class="md:col-span-7 relative group order-1 reveal-zoom">
+                            <div class="aspect-[16/9] overflow-hidden rounded-lg shadow-2xl">
+                                <img alt="No Heat cold press coconut oil extraction" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="No Heat.png"/>
+                            </div>
+                        </div>
+                        <div class="md:col-span-5 md:pl-stack-lg space-y-stack-md mt-stack-lg md:mt-0 order-2 reveal">
+                            <span class="font-label-caps text-label-caps text-secondary">Step One</span>
+                            <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">The 'No Heat' Mandate</h2>
+                            <p class="font-body-md text-body-md text-on-primary-container">
+                                Traditional methods use industrial heat to speed up extraction, destroying delicate volatile oils and nutrients. At Ashdiya, we cold-press our coconut oil the traditional way — at room temperature, with no solvents.
+                            </p>
+                            <p class="font-body-md text-body-md text-on-primary-container">
+                                By maintaining ambient temperatures throughout, every drop remains bio-active — lauric acid, antioxidants and fatty acids fully intact.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                <!-- Part B: Artisanal Infusion -->
+                <section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+                        <div class="md:col-span-5 md:pr-stack-lg space-y-stack-md mt-stack-lg md:mt-0 order-2 md:order-1 reveal">
+                            <span class="font-label-caps text-label-caps text-secondary">Step Two</span>
+                            <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Artisanal Infusion</h2>
+                            <p class="font-body-md text-body-md text-on-primary-container">
+                                Hand-picked herbs are prepared by hand and slow-infused into the cold-pressed coconut base for 48 hours. We don't just mix — we infuse, letting each herb surrender its full potency to the oil.
+                            </p>
+                            <ul class="space-y-stack-sm pt-4">
+                                <li class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">spa</span>
+                                    <span class="font-body-md text-on-surface">Small-batch, 48-hour slow infusion.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">spa</span>
+                                    <span class="font-body-md text-on-surface">Maximum 50 bottles per batch.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">spa</span>
+                                    <span class="font-body-md text-on-surface">100% hand-poured and batch-numbered.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="md:col-span-7 relative group order-1 md:order-2 reveal-zoom">
+                            <div class="aspect-[16/9] overflow-hidden rounded-lg shadow-2xl">
+                                <img alt="Artisanal herb infusion process" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="Infuse.png"/>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════
+               BENEFITS SECTION
+          ════════════════════════════════════════════════════════ -->
+        <section class="py-section-gap bg-surface-container" id="benefits">
+            <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-stack-lg md:mb-section-gap max-w-2xl mx-auto space-y-stack-md reveal">
+                    <span class="font-label-caps text-label-caps text-secondary">Why Ashdiya</span>
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">What It Does<br/><em class="italic-display">for Your Hair</em></h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter stagger-reveal">
+                    <div class="bg-surface-container-high p-10 md:p-12 border border-outline-variant/20 hover:border-secondary/50 transition-colors duration-500 reveal">
+                        <div class="text-secondary mb-stack-md text-4xl">🌱</div>
+                        <h4 class="font-headline-md text-headline-md text-on-surface mb-3">Promotes New Hair Growth</h4>
+                        <p class="font-body-md text-on-surface-variant">Activates dormant hair follicles with Brahmi &amp; Bhringraj to bring back lost density.</p>
+                    </div>
+                    <div class="bg-surface-container-high p-10 md:p-12 border border-outline-variant/20 hover:border-secondary/50 transition-colors duration-500 reveal">
+                        <div class="text-secondary mb-stack-md text-4xl">💪</div>
+                        <h4 class="font-headline-md text-headline-md text-on-surface mb-3">Makes Hair Thicker &amp; Denser</h4>
+                        <p class="font-body-md text-on-surface-variant">Reduces breakage and hair fall from roots. Coconut base penetrates deep into the cortex.</p>
+                    </div>
+                    <div class="bg-surface-container-high p-10 md:p-12 border border-outline-variant/20 hover:border-secondary/50 transition-colors duration-500 reveal">
+                        <div class="text-secondary mb-stack-md text-4xl">🧴</div>
+                        <h4 class="font-headline-md text-headline-md text-on-surface mb-3">Nourishes Scalp Deeply</h4>
+                        <p class="font-body-md text-on-surface-variant">Hibiscus and Neem soothe inflammation, fight dandruff and strengthen roots from within.</p>
+                    </div>
+                    <div class="bg-surface-container-high p-10 md:p-12 border border-outline-variant/20 hover:border-secondary/50 transition-colors duration-500 reveal">
+                        <div class="text-secondary mb-stack-md text-4xl">✨</div>
+                        <h4 class="font-headline-md text-headline-md text-on-surface mb-3">Adds Natural Shine</h4>
+                        <p class="font-body-md text-on-surface-variant">Amla and Methi coat each strand with a natural gloss that no synthetic serum can match.</p>
+                    </div>
+                    <div class="bg-surface-container-high p-10 md:p-12 border border-outline-variant/20 hover:border-secondary/50 transition-colors duration-500 reveal">
+                        <div class="text-secondary mb-stack-md text-4xl">⏳</div>
+                        <h4 class="font-headline-md text-headline-md text-on-surface mb-3">Prevents Premature Greying</h4>
+                        <p class="font-body-md text-on-surface-variant">Hibiscus and Amla are rich in antioxidants that protect melanin pigment in hair shafts.</p>
+                    </div>
+                    <div class="bg-surface-container-high p-10 md:p-12 border border-outline-variant/20 hover:border-secondary/50 transition-colors duration-500 reveal">
+                        <div class="text-secondary mb-stack-md text-4xl">🌿</div>
+                        <h4 class="font-headline-md text-headline-md text-on-surface mb-3">Zero Harmful Chemicals</h4>
+                        <p class="font-body-md text-on-surface-variant">No mineral oil, no parabens, no sulphates. Just 10 herbs in cold-pressed coconut oil.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Ready to Begin CTA ─────────────────────────────── -->
+        <div class="py-section-gap text-center px-margin-mobile">
+            <div class="max-w-2xl mx-auto space-y-stack-md reveal">
+                <span class="font-label-caps text-label-caps text-secondary">Ready to begin?</span>
+                <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Your Hair Deserves<br/><em class="italic-display">the Real Thing</em></h2>
+                <a class="inline-flex items-center justify-center px-10 md:px-12 py-5 bg-secondary text-on-secondary font-label-caps text-label-caps tracking-[0.2em] uppercase rounded-full hover:bg-secondary-fixed transition-all duration-300" href="#buy">
+                      Shop Ashdiya Oil
+                      <svg class="ml-3 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+               BUYING SECTION
+          ════════════════════════════════════════════════════════ -->
+        <section class="py-section-gap bg-surface-container-low border-t border-outline-variant/20" id="buy">
+            <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-stack-lg md:gap-section-gap items-start">
+                    <!-- Product visual side -->
+                    <div class="relative group reveal-zoom">
+                        <div class="aspect-[1/1] md:aspect-[4/5] rounded-xl overflow-hidden shadow-2xl border border-outline-variant/30">
+                            <img alt="Ashdiya Herbal Hair Oil Bottle" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvF-RJ7R5L1LT4nolAPs8oZQA7-lxfpXN2stDkbt-14P_OoKKVdySBWHDC_mnN7xqX_5cvbQrCdAgVZfUGGND11y4CJrPHqnT_wSaFquRdCzfmwLtwJ0eEVIeP-tYwKfX2rzWq0wxM8rYoybeSEpchl6nuA2yv-7n8IkLldBE4w6MvSOnHpV0s3kXkfiRFOpik7WEE4oKhsQk5oEWXftZJmZlXG_ygEhggMCpxQsQ6BgwGHli52t7X8rlEASwbrq1EdZ8n_2DhT1c"/>
+                        </div>
+                        <div class="mt-8 flex justify-between items-center text-on-surface-variant font-label-caps text-[11px] border-t border-outline-variant/20 pt-6">
+                            <div class="flex items-center gap-2"><span class="text-secondary">🌿</span> Organic</div>
+                            <div class="flex items-center gap-2"><span class="text-secondary">🥥</span> Cold-Pressed</div>
+                            <div class="flex items-center gap-2"><span class="text-secondary">🏠</span> Homemade</div>
+                        </div>
+                    </div>
+                    <!-- Buy form side -->
+                    <div class="space-y-stack-lg reveal">
+                        <div class="space-y-stack-sm">
+                            <span class="font-label-caps text-label-caps text-secondary">Order Now</span>
+                            <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Ashdiya <em class="italic-display">Herbal Hair Oil</em></h2>
+                            <p class="font-body-lg text-body-lg text-on-primary-container opacity-80">Cold-Pressed · 10 Herbs · Small Batch</p>
+                        </div>
+                        <div class="flex items-center gap-2 py-2">
+                            <span class="text-secondary text-xl font-bold">★★★★★</span>
+                            <span class="font-body-md text-on-surface-variant">4.9 · 120+ Happy Customers</span>
+                        </div>
+                        <!-- Options -->
+                        <div class="space-y-stack-md pt-4">
+                            <div>
+                                <p class="font-label-caps text-label-caps text-on-surface mb-4">Select Size</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter">
+                                    <label class="cursor-pointer">
+                                        <input checked="" class="peer hidden" name="size" type="radio" value="100"/>
+                                        <div class="p-6 border border-outline-variant/30 peer-checked:border-secondary peer-checked:bg-secondary/5 rounded-lg transition-all duration-300">
+                                            <span class="block font-headline-md text-on-surface">100 ml</span>
+                                            <span class="block font-body-md text-secondary">₹349</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input class="peer hidden" name="size" type="radio" value="200"/>
+                                        <div class="p-6 border border-outline-variant/30 peer-checked:border-secondary peer-checked:bg-secondary/5 rounded-lg transition-all duration-300">
+                                            <span class="block font-headline-md text-on-surface">200 ml</span>
+                                            <span class="block font-body-md text-secondary">₹599</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="font-label-caps text-label-caps text-on-surface mb-4">Quantity</p>
+                                <div class="flex items-center bg-surface-container-highest w-fit rounded-lg border border-outline-variant/30">
+                                    <button class="px-6 py-4 text-on-surface hover:text-secondary transition-colors" id="qtyMinus">−</button>
+                                    <span class="px-8 py-4 font-body-md text-on-surface border-x border-outline-variant/30" id="qtyVal">1</span>
+                                    <button class="px-6 py-4 text-on-surface hover:text-secondary transition-colors" id="qtyPlus">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Price & Actions -->
+                        <div class="pt-8 space-y-stack-md border-t border-outline-variant/20">
+                            <div class="flex flex-wrap items-baseline gap-4">
+                                <span class="text-4xl font-headline-lg text-on-surface" id="priceDisplay">₹349</span>
+                                <span class="text-xl font-body-md text-on-surface-variant line-through opacity-50">₹450</span>
+                                <span class="bg-secondary/20 text-secondary px-3 py-1 text-xs font-bold rounded">SAVE 22%</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter pt-4">
+                                <button class="w-full py-5 border border-secondary text-secondary font-label-caps text-[11px] uppercase tracking-widest rounded-full hover:bg-secondary/5 transition-all">Add to Cart 🛒</button>
+                                <button class="w-full py-5 bg-secondary text-on-secondary font-label-caps text-[11px] uppercase tracking-widest rounded-full hover:bg-secondary-fixed transition-all" id="showOrderFormBtn">Buy Now →</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Form Modal -->
+            <div class="fixed inset-0 bg-background/90 backdrop-blur-sm z-[2000] flex items-center justify-center p-margin-mobile" id="orderFormModal" style="display:none;">
+                <div class="bg-surface-container-high w-full max-w-md rounded-2xl p-8 md:p-10 border border-outline-variant/30 relative shadow-2xl">
+                    <button class="absolute top-6 right-6 text-on-surface-variant hover:text-secondary transition-colors" id="closeOrderFormBtn">
+                        <span class="material-symbols-outlined text-3xl">close</span>
+                    </button>
+                    <div class="mb-8">
+                        <h3 class="font-headline-md text-headline-md text-secondary">Order via WhatsApp</h3>
+                        <p class="font-body-md text-on-surface-variant mt-2">Complete your details to finish ordering.</p>
+                    </div>
+                    <form class="space-y-stack-md" id="whatsappOrderForm">
+                        <div class="space-y-2">
+                            <label class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest" for="buyerName">Full Name *</label>
+                            <input autocomplete="name" class="w-full bg-surface-container-low border-outline-variant/30 rounded-lg text-on-surface p-4 focus:ring-1 focus:ring-secondary focus:border-secondary transition-all" id="buyerName" name="buyerName" required="" type="text"/>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest" for="buyerPhone">Phone Number *</label>
+                            <input autocomplete="tel" class="w-full bg-surface-container-low border-outline-variant/30 rounded-lg text-on-surface p-4 focus:ring-1 focus:ring-secondary focus:border-secondary transition-all" id="buyerPhone" name="buyerPhone" pattern="[0-9]{10,}" placeholder="10-digit mobile" required="" type="tel"/>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest" for="buyerAddress">Shipping Address *</label>
+                            <textarea autocomplete="street-address" class="w-full bg-surface-container-low border-outline-variant/30 rounded-lg text-on-surface p-4 focus:ring-1 focus:ring-secondary focus:border-secondary transition-all resize-none" id="buyerAddress" name="buyerAddress" required="" rows="3"></textarea>
+                        </div>
+                        <button class="w-full py-5 bg-secondary text-on-secondary font-label-caps text-[11px] uppercase tracking-widest rounded-full hover:bg-secondary-fixed transition-all mt-6" type="submit">Confirm &amp; Send to WhatsApp</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════
+               FOOTER
+          ════════════════════════════════════════════════════════ -->
+        <footer class="bg-background border-t border-outline-variant/20 pt-section-gap pb-stack-lg" id="footer">
+            <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-stack-lg md:gap-section-gap mb-section-gap">
+                    <div class="space-y-stack-md reveal">
+                        <img alt="Ashdiya Logo" class="h-32 w-auto mb-6 object-contain" src="New logo.png"/>
+                        <p class="font-body-md text-on-primary-container">Pure Herbal Hair Oil. Rooted in tradition. Refined for you.</p>
+                    </div>
+                    <div class="space-y-stack-md reveal">
+                        <h5 class="font-label-caps text-secondary">Shop</h5>
+                        <ul class="space-y-4">
+                            <li><a class="font-body-md text-on-surface hover:text-secondary transition-colors" href="#buy">Herbal Hair Oil</a></li>
+                        </ul>
+                    </div>
+                    <div class="space-y-stack-md reveal">
+                        <h5 class="font-label-caps text-secondary">Learn</h5>
+                        <ul class="space-y-4">
+                            <li><a class="font-body-md text-on-surface hover:text-secondary transition-colors" href="#story">How It's Made</a></li>
+                            <li><a class="font-body-md text-on-surface hover:text-secondary transition-colors" href="#benefits">Benefits</a></li>
+                            <li><a class="font-body-md text-on-surface hover:text-secondary transition-colors" href="#">Ingredients</a></li>
+                        </ul>
+                    </div>
+                    <div class="space-y-stack-md reveal">
+                        <h5 class="font-label-caps text-secondary">Contact Us</h5>
+                        <ul class="space-y-4">
+                            <li><a class="font-body-md text-on-surface hover:text-secondary transition-colors" href="https://wa.me/916381042609" rel="noopener" target="_blank">Support (WhatsApp)</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="pt-stack-lg border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center gap-stack-md">
+                    <p class="font-body-md text-on-surface-variant text-sm">© 2026 Ashdiya Herbals. All rights reserved.</p>
+                    <div class="flex flex-wrap justify-center gap-6">
+                        <span class="font-label-caps text-[10px] text-on-primary-container uppercase">🌿 100% Natural</span>
+                        <span class="font-label-caps text-[10px] text-on-primary-container uppercase">🥥 Cold-Pressed</span>
+                        <span class="font-label-caps text-[10px] text-on-primary-container uppercase">🚫 No Mineral Oil</span>
+                        <span class="font-label-caps text-[10px] text-on-primary-container uppercase">💁 All Hair Types</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scroll reveal & Whatsapp Checkout Logic Script -->
+    <script>
+        // ── Intersection Observer for Scroll Animations ────────────────
+        (function() {
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+          const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+          };
+
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                
+                // Stagger logic for children in stagger containers
+                if (entry.target.classList.contains('stagger-reveal')) {
+                  const children = entry.target.querySelectorAll('.reveal');
+                  children.forEach((child, index) => {
+                    child.style.transitionDelay = `${index * 100}ms`;
+                    child.classList.add('active');
+                  });
+                }
+              }
+            });
+          }, observerOptions);
+
+          // Target elements
+          const elementsToReveal = document.querySelectorAll('.reveal, .reveal-zoom, .stagger-reveal');
+          elementsToReveal.forEach(el => observer.observe(el));
+        })();
+
+        // ── Mobile Menu Toggle ──────────────────────────────────
+        (function() {
+          const toggle = document.getElementById('menu-toggle');
+          const close = document.getElementById('menu-close');
+          const menu = document.getElementById('mobile-menu');
+          const links = document.querySelectorAll('.mobile-nav-link');
+
+          function openMenu() {
+            menu.classList.remove('hidden');
+            setTimeout(() => menu.classList.add('active'), 10);
+            document.body.style.overflow = 'hidden';
+          }
+
+          function closeMenu() {
+            menu.classList.remove('active');
+            setTimeout(() => {
+              menu.classList.add('hidden');
+              document.body.style.overflow = '';
+            }, 300);
+          }
+
+          toggle?.addEventListener('click', openMenu);
+          close?.addEventListener('click', closeMenu);
+          links.forEach(l => l.addEventListener('click', closeMenu));
+        })();
+
+        // ── Buying section: quantity + price ────────────────────
+        (function () {
+          const prices = { '100': 349, '200': 599 };
+          let qty = 1;
+          let selectedSize = '100';
+
+          function updatePrice() {
+            const base = prices[selectedSize];
+            document.getElementById('priceDisplay').textContent = '₹' + (base * qty);
+          }
+
+          document.getElementById('qtyMinus').addEventListener('click', function () {
+            if (qty > 1) { qty--; document.getElementById('qtyVal').textContent = qty; updatePrice(); }
+          });
+          document.getElementById('qtyPlus').addEventListener('click', function () {
+            if (qty < 10) { qty++; document.getElementById('qtyVal').textContent = qty; updatePrice(); }
+          });
+
+          document.querySelectorAll('input[name="size"]').forEach(function (radio) {
+            radio.addEventListener('change', function () {
+              selectedSize = this.value; updatePrice();
+            });
+          });
+
+          // Modal logic
+          const showBtn = document.getElementById('showOrderFormBtn');
+          const modal = document.getElementById('orderFormModal');
+          const closeBtn = document.getElementById('closeOrderFormBtn');
+          const form = document.getElementById('whatsappOrderForm');
+
+          if (showBtn && modal) {
+            showBtn.addEventListener('click', function() {
+              modal.style.display = 'flex';
+              setTimeout(() => form.querySelector('input').focus(), 100);
+            });
+          }
+          if (closeBtn && modal) {
+            closeBtn.addEventListener('click', () => modal.style.display = 'none');
+          }
+          if (modal) {
+            modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+          }
+
+          if (form) {
+            form.addEventListener('submit', function(e) {
+              e.preventDefault();
+              const name = document.getElementById('buyerName').value.trim();
+              const phone = document.getElementById('buyerPhone').value.trim();
+              const address = document.getElementById('buyerAddress').value.trim();
+              const size = document.querySelector('input[name="size"]:checked').value + ' ml';
+              const qtyText = document.getElementById('qtyVal').textContent;
+              
+              const msg = `Order for Ashdiya Herbal Hair Oil%0AName: ${name}%0APhone: ${phone}%0AAddress: ${address}%0ASize: ${size}%0AQuantity: ${qtyText}`;
+              const phoneNum = '916381042609';
+              window.open(`https://wa.me/${phoneNum}?text=${msg}`, '_blank');
+              modal.style.display = 'none';
+            });
+          }
+        })();
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>

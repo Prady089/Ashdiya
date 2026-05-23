@@ -1,0 +1,306 @@
+/* ==========================================================================
+   ASHDIYA PREMIUM DESIGN SYSTEM & STYLESHEET (Fixed-Cover Apple Aesthetics)
+   ========================================================================== */
+
+:root {
+    --bg-color: #04170c;
+    --border-color: rgba(255, 255, 255, 0.1);
+    
+    --text-primary: #f5f5f7;
+    --text-secondary: #86868b;
+    
+    --accent-blue: #0071e3;
+    --accent-glow: rgba(0, 113, 227, 0.4);
+    
+    --font-title: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Reset and Core Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Remove iOS blue tap highlight flash on all elements */
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-color);
+    overscroll-behavior-y: none;
+    /* Prevent iOS from auto-zooming text */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+    /* iOS safe area support (notch / home bar) */
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Custom Selection Highlight */
+::selection {
+    background-color: var(--accent-glow);
+    color: var(--text-primary);
+}
+
+/* Scrollbar Style — desktop only */
+@media (min-width: 768px) {
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #000; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #444; }
+}
+
+/* ==========================================================================
+   RESPONSIVE HEADER LOGO
+   ========================================================================== */
+.site-logo {
+    height: 44px; /* Compact on mobile */
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+@media (min-width: 768px) {
+    .site-logo {
+        height: 88px; /* Full size on desktop */
+    }
+}
+
+/* ==========================================================================
+   1. SPLASH LOADER (Elegant glassmorphic preload screen)
+   ========================================================================== */
+.loader-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    /* iOS dynamic viewport fallback */
+    height: 100dvh;
+    background-color: var(--bg-color);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.8s;
+}
+
+.loader-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    text-align: center;
+    max-width: 320px;
+    width: 90%;
+    animation: fadeInScale 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    padding: 0 24px;
+}
+
+.loader-title {
+    font-family: var(--font-title);
+    font-size: clamp(1.8rem, 6vw, 2.5rem); /* Scales with screen */
+    font-weight: 800;
+    letter-spacing: 0.25em;
+    background: linear-gradient(135deg, #ffffff 40%, #a6a6a6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+}
+
+.loader-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    margin-bottom: 24px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-blue) 0%, #00d2ff 100%);
+    border-radius: 2px;
+    transition: width 0.1s ease-out;
+    box-shadow: 0 0 8px #00d2ff;
+}
+
+.loader-percent {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   2. FIXED SCREEN-LOCKED CANVAS LAYOUT
+   ========================================================================== */
+.canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh; /* iOS dynamic viewport — prevents flicker when address bar hides */
+    z-index: 1;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+}
+
+#scroll-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    /* Prevent canvas from being treated as interactive on touch devices */
+    touch-action: none;
+}
+
+/* ==========================================================================
+   3. INVISIBLE SCROLL scrubbing container
+   ========================================================================== */
+.scroll-container {
+    height: 350vh;
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   4. SCROLL INDICATOR — swipe hint on mobile, mouse on desktop
+   ========================================================================== */
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    /* Account for iOS home bar */
+    bottom: calc(40px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 1;
+    transition: opacity 0.5s ease-out;
+}
+
+.scroll-indicator.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.indicator-text {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Mouse icon — hidden on touch devices */
+.indicator-mouse {
+    width: 20px;
+    height: 32px;
+    border: 2px solid var(--text-secondary);
+    border-radius: 10px;
+    position: relative;
+}
+
+/* Swipe arrow — shown on mobile instead of mouse */
+.indicator-swipe {
+    display: none;
+    width: 24px;
+    height: 24px;
+    border-right: 2px solid var(--text-secondary);
+    border-bottom: 2px solid var(--text-secondary);
+    transform: rotate(45deg);
+    animation: swipeDown 1.8s infinite ease-in-out;
+}
+
+@media (max-width: 767px) {
+    .indicator-mouse { display: none; }
+    .indicator-swipe { display: block; }
+}
+
+.mouse-wheel {
+    width: 4px;
+    height: 8px;
+    background-color: var(--text-secondary);
+    border-radius: 2px;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scrollMouse 1.8s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   5. MOBILE TAP TARGETS — minimum 44px for all interactive elements
+   ========================================================================== */
+button,
+a,
+input[type="radio"] + div,
+label {
+    min-height: 44px;
+}
+
+/* Prevent iOS from zooming in on form focus (font-size must be >= 16px) */
+input,
+textarea,
+select {
+    font-size: 16px !important;
+}
+
+/* ==========================================================================
+   ANIMATIONS & MEDIA QUERIES
+   ========================================================================== */
+@keyframes scrollMouse {
+    0%   { top: 6px;  opacity: 1;   }
+    50%  { top: 16px; opacity: 0.1; }
+    100% { top: 6px;  opacity: 1;   }
+}
+
+@keyframes swipeDown {
+    0%   { opacity: 1;   transform: rotate(45deg) translateY(0);    }
+    50%  { opacity: 0.1; transform: rotate(45deg) translateY(8px);  }
+    100% { opacity: 1;   transform: rotate(45deg) translateY(0);    }
+}
+
+@keyframes fadeInScale {
+    0%   { opacity: 0; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1);    }
+}
+
+/* Main content wrapper */
+.main-content-wrapper {
+    position: relative;
+}
