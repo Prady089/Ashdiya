@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASHDIYA SCROLL ANIMATION PIPELINE (Fixed-Cover)
+   ASHDIYAN SCROLL ANIMATION PIPELINE (Fixed-Cover)
    ========================================================================== */
 
 const CONFIG = {
