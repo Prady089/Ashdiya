@@ -66,14 +66,14 @@ body {
    RESPONSIVE HEADER LOGO
    ========================================================================== */
 .site-logo {
-    height: 44px; /* Compact on mobile */
+    height: 28px; /* Slim and elegant on mobile */
     width: auto;
     object-fit: contain;
     display: block;
 }
 @media (min-width: 768px) {
     .site-logo {
-        height: 88px; /* Full size on desktop */
+        height: 44px; /* Perfectly balanced on desktop */
     }
 }
 

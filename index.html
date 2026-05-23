@@ -143,18 +143,18 @@
     </div>
 
     <!-- Sticky Header with Navigation (Initially invisible, fades in when scroll completes) -->
-    <header id="main-header" class="fixed top-0 left-0 right-0 z-[100] backdrop-blur-md border-b border-outline-variant/10 opacity-0 pointer-events-none transition-all duration-500" style="background-color: #293e31;">
-        <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-2 flex items-center justify-between">
-            <a href="#">
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-[100] bg-[#04170c]/85 backdrop-blur-lg border-b border-secondary/15 opacity-0 pointer-events-none transition-all duration-500">
+        <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-2.5 md:py-3.5 flex items-center justify-between">
+            <a class="flex items-center" href="#">
                 <img alt="Ashdiyan Logo" class="site-logo" src="New logo.png"/>
             </a>
             <nav class="hidden md:flex items-center gap-8">
-                <a class="font-label-caps text-[11px] text-on-surface-variant hover:text-secondary uppercase tracking-widest transition-colors" href="#story">How It's Made</a>
-                <a class="font-label-caps text-[11px] text-on-surface-variant hover:text-secondary uppercase tracking-widest transition-colors" href="#benefits">Benefits</a>
-                <a class="font-label-caps text-[11px] text-on-surface-variant hover:text-secondary uppercase tracking-widest transition-colors" href="#buy">Shop</a>
-                <a class="px-6 py-2 bg-secondary text-on-secondary font-label-caps text-[11px] rounded-full uppercase tracking-widest hover:bg-secondary-fixed transition-all" href="#buy">Order Now</a>
+                <a class="font-label-caps text-[11px] text-on-surface-variant hover:text-secondary uppercase tracking-widest transition-all duration-300 hover:translate-y-[-0.5px]" href="#story">How It's Made</a>
+                <a class="font-label-caps text-[11px] text-on-surface-variant hover:text-secondary uppercase tracking-widest transition-all duration-300 hover:translate-y-[-0.5px]" href="#benefits">Benefits</a>
+                <a class="font-label-caps text-[11px] text-on-surface-variant hover:text-secondary uppercase tracking-widest transition-all duration-300 hover:translate-y-[-0.5px]" href="#buy">Shop</a>
+                <a class="px-6 py-2 bg-secondary text-on-secondary font-label-caps text-[11px] rounded-full uppercase tracking-widest hover:bg-secondary/90 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-md shadow-secondary/10" href="#buy">Order Now</a>
             </nav>
-            <button class="md:hidden text-on-surface" id="menu-toggle">
+            <button class="md:hidden text-on-surface flex items-center" id="menu-toggle">
                 <span class="material-symbols-outlined text-3xl">menu</span>
             </button>
         </div>
@@ -163,8 +163,8 @@
     <!-- Mobile Menu Overlay -->
     <div class="fixed inset-0 z-[110] bg-surface-container flex-col p-margin-mobile hidden" id="mobile-menu">
         <div class="flex justify-between items-center mb-12">
-            <img alt="Ashdiyan Logo" class="h-16 w-auto object-contain" src="New logo.png"/>
-            <button class="text-on-surface" id="menu-close">
+            <img alt="Ashdiyan Logo" class="h-8 w-auto object-contain" src="New logo.png"/>
+            <button class="text-on-surface flex items-center" id="menu-close">
                 <span class="material-symbols-outlined text-3xl">close</span>
             </button>
         </div>
